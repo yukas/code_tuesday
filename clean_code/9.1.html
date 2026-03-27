@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clean Code – Unit Tests Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+        }
+        .quiz-container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .question {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question h3 {
+            margin-top: 0;
+        }
+        .translation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+            color: #444;
+        }
+        .answer {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #eef6ff;
+            border-left: 4px solid #4a90e2;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357abd;
+        }
+    </style>
+    <script>
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === "none" ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+
+<h1>Clean Code – Unit Tests Quiz</h1>
+
+<div class="quiz-container">
+
+    <!-- Question 1 -->
+    <div class="question">
+        <h3>1. Why does Robert C. Martin argue that “dirty tests” are as bad as, or worse than, having no tests at all?</h3>
+
+        <div class="translation">
+            <strong>Перевод:</strong><br>
+            Почему Роберт Мартин утверждает, что «грязные тесты» так же плохи или даже хуже, чем отсутствие тестов?
+        </div>
+
+        <button onclick="toggleAnswer('a1')">Show / Hide Answer</button>
+        <div class="answer" id="a1">
+            <strong>Answer:</strong><br>
+            Dirty tests are hard to understand, maintain, and modify. As production code evolves, messy tests slow development, cause frequent failures, and become a liability. Eventually, teams stop trusting or maintaining them, often discarding the entire test suite, which leads to increased defects and fear of change.
+            <br><br>
+            <strong>Перевод:</strong><br>
+            Грязные тесты трудно понимать, поддерживать и изменять. По мере развития продакшн-кода такие тесты замедляют разработку, часто ломаются и превращаются в обузу. В итоге команда перестаёт им доверять или полностью отказывается от тестов, что приводит к росту дефектов и страху изменений.
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+        <h3>2. What problem does Test-Driven Development (TDD) solve compared to the author’s early manual testing approach?</h3>
+
+        <div class="translation">
+            <strong>Перевод:</strong><br>
+            Какую проблему решает TDD по сравнению с ранним ручным подходом к тестированию, описанным автором?
+        </div>
+
+        <button onclick="toggleAnswer('a2')">Show / Hide Answer</button>
+        <div class="answer" id="a2">
+            <strong>Answer:</strong><br>
+            TDD replaces fragile, manual, throw-away tests with automated, repeatable tests that precisely verify behavior. It allows developers to isolate dependencies, control external factors like time, and validate behavior continuously, ensuring confidence in every change.
+            <br><br>
+            <strong>Перевод:</strong><br>
+            TDD заменяет хрупкие ручные одноразовые тесты автоматизированными и повторяемыми. Он позволяет изолировать зависимости, контролировать внешние факторы (например, время) и постоянно проверять поведение кода, обеспечивая уверенность при любых изменениях.
+        </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+        <h3>3. According to the excerpt, what makes a test “clean,” and why is readability emphasized so strongly?</h3>
+
+        <div class="translation">
+            <strong>Перевод:</strong><br>
+            Что делает тест «чистым» согласно тексту и почему читаемость считается настолько важной?
+        </div>
+
+        <button onclick="toggleAnswer('a3')">Show / Hide Answer</button>
+        <div class="answer" id="a3">
+            <strong>Answer:</strong><br>
+            A clean test is readable, simple, and expressive. Readability is emphasized because tests are read far more often than they are written. Clear tests communicate intent quickly, reduce misunderstanding, and make future changes safer and faster.
+            <br><br>
+            <strong>Перевод:</strong><br>
+            Чистый тест — это тест, который легко читать, он простой и выразительный. Читаемость важна, потому что тесты читают гораздо чаще, чем пишут. Понятные тесты быстро передают намерение, уменьшают ошибки и упрощают дальнейшие изменения.
+        </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+        <h3>4. What is the purpose of creating a domain-specific testing language, as shown in the refactored examples?</h3>
+
+        <div class="translation">
+            <strong>Перевод:</strong><br>
+            Зачем создавать предметно-ориентированный язык тестирования, как показано в отрефакторенных примерах?
+        </div>
+
+        <button onclick="toggleAnswer('a4')">Show / Hide Answer</button>
+        <div class="answer" id="a4">
+            <strong>Answer:</strong><br>
+            A domain-specific testing language hides irrelevant details and allows tests to express intent clearly. It makes tests easier to write, easier to read, and easier to maintain by focusing on *what* is being tested rather than *how* it is implemented.
+            <br><br>
+            <strong>Перевод:</strong><br>
+            Предметно-ориентированный язык тестирования скрывает лишние детали и позволяет ясно выражать смысл теста. Он упрощает написание, чтение и поддержку тестов, концентрируясь на том, *что* проверяется, а не *как* это реализовано.
+        </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+        <h3>5. Explain how clean tests enable flexibility and support the “-ilities” (maintainability, reusability, etc.).</h3>
+
+        <div class="translation">
+            <strong>Перевод:</strong><br>
+            Объясните, как чистые тесты обеспечивают гибкость и поддерживают «-ности» (поддерживаемость, повторное использование и т.д.).
+        </div>
+
+        <button onclick="toggleAnswer('a5')">Show / Hide Answer</button>
+        <div class="answer" id="a5">
+            <strong>Answer:</strong><br>
+            Clean tests eliminate fear of change. With reliable tests, developers can refactor, improve design, and modify behavior confidently. This freedom enables maintainability, flexibility, and long-term code health, even when the architecture is imperfect.
+            <br><br>
+            <strong>Перевод:</strong><br>
+            Чистые тесты устраняют страх изменений. Надёжные тесты позволяют уверенно рефакторить, улучшать дизайн и менять поведение системы. Эта свобода обеспечивает поддерживаемость, гибкость и здоровье кода в долгосрочной перспективе.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

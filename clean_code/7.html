@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Clean Code — Обработка ошибок</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .question h3 {
+            margin-top: 0;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #eef6ff;
+            border-left: 4px solid #007acc;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            border: none;
+            background-color: #007acc;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Clean Code — Глава «Обработка ошибок»</h1>
+
+<div class="question">
+    <h3>1. Почему обработка ошибок может ухудшить чистоту кода?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Если обработка ошибок разбросана по всему коду, она скрывает основную бизнес-логику и делает код трудным для понимания.
+    </div>
+</div>
+
+<div class="question">
+    <h3>2. Почему использование кодов возврата считается плохой практикой?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Коды возврата загромождают код вызывающей стороны и легко забыть их проверить, что приводит к ошибкам.
+    </div>
+</div>
+
+<div class="question">
+    <h3>3. В чём основное преимущество исключений по сравнению с кодами возврата?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Исключения отделяют основную логику от обработки ошибок, делая код чище и понятнее.
+    </div>
+</div>
+
+<div class="question">
+    <h3>4. Почему рекомендуется сначала писать try-catch-finally блок?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Это помогает заранее определить границы транзакции и гарантировать, что программа останется в корректном состоянии при ошибках.
+    </div>
+</div>
+
+<div class="question">
+    <h3>5. Как TDD помогает при работе с исключениями?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Тесты сначала заставляют выбрасывать исключения, а затем постепенно формируют корректную логику внутри try-блока.
+    </div>
+</div>
+
+<div class="question">
+    <h3>6. Почему автор критикует checked exceptions?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Checked exceptions нарушают принцип открытости/закрытости и приводят к каскадным изменениям сигнатур методов.
+    </div>
+</div>
+
+<div class="question">
+    <h3>7. Зачем исключениям нужно предоставлять контекст?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Контекст помогает понять, какая операция завершилась ошибкой и почему, чего недостаточно в одном лишь stack trace.
+    </div>
+</div>
+
+<div class="question">
+    <h3>8. Почему полезно оборачивать сторонние API?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Это снижает зависимость от сторонней библиотеки, упрощает тестирование и позволяет использовать собственные типы исключений.
+    </div>
+</div>
+
+<div class="question">
+    <h3>9. В чём суть паттерна Special Case?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Вместо выбрасывания исключений возвращается объект, корректно обрабатывающий особый случай, упрощая клиентский код.
+    </div>
+</div>
+
+<div class="question">
+    <h3>10. Почему возврат и передача null считаются плохой практикой?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+        Null приводит к множеству проверок, скрытым ошибкам и NullPointerException; лучше использовать исключения или специальные объекты.
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(button) {
+        const answer = button.nextElementSibling;
+        if (answer.style.display === "none" || answer.style.display === "") {
+            answer.style.display = "block";
+            button.textContent = "Скрыть ответ";
+        } else {
+            answer.style.display = "none";
+            button.textContent = "Показать ответ";
+        }
+    }
+</script>
+
+</body>
+</html>

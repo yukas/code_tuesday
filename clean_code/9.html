@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Code – Unit Tests Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .question {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    .ru {
+      color: #555;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #eef6ff;
+      border-left: 4px solid #2b7cff;
+      border-radius: 4px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: none;
+      background: #2b7cff;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1f5fd1;
+    }
+  </style>
+
+  <script>
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+
+<h1>Clean Code – Unit Tests & TDD Quiz</h1>
+
+<div class="question">
+  <h3>1. Why does Robert C. Martin consider the old “throw-away” testing approach insufficient?</h3>
+  <div class="ru">Почему Роберт Мартин считает старый подход с «одноразовыми» тестами недостаточным?</div>
+  <button onclick="toggleAnswer('a1')">Show answer</button>
+  <div class="answer" id="a1">
+    <strong>Answer:</strong> Because throw-away tests do not evolve with the code, do not protect against regressions, and create fear of change once they are discarded.<br><br>
+    <strong>Ответ:</strong> Потому что одноразовые тесты не развиваются вместе с кодом, не защищают от регрессий и приводят к страху изменений после их удаления.
+  </div>
+</div>
+
+<div class="question">
+  <h3>2. What problem did mocking time solve in the Timer example?</h3>
+  <div class="ru">Какую проблему решало мокирование времени в примере с таймером?</div>
+  <button onclick="toggleAnswer('a2')">Show answer</button>
+  <div class="answer" id="a2">
+    <strong>Answer:</strong> It allowed the test to control time deterministically, making the behavior testable, repeatable, and independent of real system delays.<br><br>
+    <strong>Ответ:</strong> Оно позволило детерминированно управлять временем, сделав тесты воспроизводимыми, надежными и независимыми от реальных задержек системы.
+  </div>
+</div>
+
+<div class="question">
+  <h3>3. Why are dirty tests considered as bad as, or worse than, no tests?</h3>
+  <div class="ru">Почему «грязные» тесты считаются такими же плохими или даже хуже, чем отсутствие тестов?</div>
+  <button onclick="toggleAnswer('a3')">Show answer</button>
+  <div class="answer" id="a3">
+    <strong>Answer:</strong> Because dirty tests are hard to change, become a maintenance burden, and are eventually discarded—removing confidence and increasing defects.<br><br>
+    <strong>Ответ:</strong> Потому что грязные тесты трудно изменять, они становятся обузой и в итоге удаляются, лишая команду уверенности и увеличивая количество дефектов.
+  </div>
+</div>
+
+<div class="question">
+  <h3>4. What are the Three Laws of TDD and what cycle do they enforce?</h3>
+  <div class="ru">Каковы три закона TDD и какой цикл они навязывают?</div>
+  <button onclick="toggleAnswer('a4')">Show answer</button>
+  <div class="answer" id="a4">
+    <strong>Answer:</strong> They enforce a tight cycle where a failing test is written first, minimal code is added to pass it, and tests and production code evolve together.<br><br>
+    <strong>Ответ:</strong> Они навязывают короткий цикл, где сначала пишется падающий тест, затем минимальный код для его прохождения, и тесты развиваются вместе с кодом.
+  </div>
+</div>
+
+<div class="question">
+  <h3>5. Why does Martin say tests enable all the “-ilities”?</h3>
+  <div class="ru">Почему Мартин говорит, что тесты обеспечивают все «-ости» (гибкость, поддерживаемость и т.д.)?</div>
+  <button onclick="toggleAnswer('a5')">Show answer</button>
+  <div class="answer" id="a5">
+    <strong>Answer:</strong> Because tests remove fear of change, allowing refactoring, improvement, and architectural evolution.<br><br>
+    <strong>Ответ:</strong> Потому что тесты устраняют страх изменений и позволяют безопасно рефакторить и улучшать архитектуру.
+  </div>
+</div>
+
+<div class="question">
+  <h3>6. What makes readability the most important quality of clean tests?</h3>
+  <div class="ru">Почему читаемость считается самым важным качеством чистых тестов?</div>
+  <button onclick="toggleAnswer('a6')">Show answer</button>
+  <div class="answer" id="a6">
+    <strong>Answer:</strong> Tests are read more often than written, and unclear tests obscure intent and reduce confidence in failures.<br><br>
+    <strong>Ответ:</strong> Тесты читаются чаще, чем пишутся, и неясные тесты скрывают намерения и подрывают доверие к результатам.
+  </div>
+</div>
+
+<div class="question">
+  <h3>7. What is a domain-specific testing language and why is it useful?</h3>
+  <div class="ru">Что такое предметно-ориентированный язык тестирования и зачем он нужен?</div>
+  <button onclick="toggleAnswer('a7')">Show answer</button>
+  <div class="answer" id="a7">
+    <strong>Answer:</strong> It is a set of helper functions that express tests in business terms, making them easier to read and maintain.<br><br>
+    <strong>Ответ:</strong> Это набор вспомогательных функций, выражающих тесты в терминах предметной области, повышая читаемость и поддерживаемость.
+  </div>
+</div>
+
+<div class="question">
+  <h3>8. Why is inefficiency sometimes acceptable in test code?</h3>
+  <div class="ru">Почему неэффективность иногда допустима в тестовом коде?</div>
+  <button onclick="toggleAnswer('a8')">Show answer</button>
+  <div class="answer" id="a8">
+    <strong>Answer:</strong> Because tests run outside production constraints and prioritize clarity over performance.<br><br>
+    <strong>Ответ:</strong> Потому что тесты выполняются вне боевых ограничений и должны быть прежде всего понятными, а не быстрыми.
+  </div>
+</div>
+
+<div class="question">
+  <h3>9. Why is “one concept per test” more important than “one assert per test”?</h3>
+  <div class="ru">Почему правило «одна концепция на тест» важнее, чем «один assert на тест»?</div>
+  <button onclick="toggleAnswer('a9')">Show answer</button>
+  <div class="answer" id="a9">
+    <strong>Answer:</strong> Because mixing concepts makes tests harder to understand, even if each assertion is correct.<br><br>
+    <strong>Ответ:</strong> Потому что смешение нескольких концепций усложняет понимание теста, даже если все проверки корректны.
+  </div>
+</div>
+
+<div class="question">
+  <h3>10. What does F.I.R.S.T. say about the nature of clean tests?</h3>
+  <div class="ru">Что аббревиатура F.I.R.S.T. говорит о природе чистых тестов?</div>
+  <button onclick="toggleAnswer('a10')">Show answer</button>
+  <div class="answer" id="a10">
+    <strong>Answer:</strong> Clean tests must be Fast, Independent, Repeatable, Self-validating, and Timely to remain effective.<br><br>
+    <strong>Ответ:</strong> Чистые тесты должны быть быстрыми, независимыми, воспроизводимыми, самопроверяемыми и написанными вовремя.
+  </div>
+</div>
+
+</body>
+</html>

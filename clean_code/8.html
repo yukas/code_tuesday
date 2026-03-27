@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Code — Границы (Boundaries)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f6f6;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .question {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #eef6ff;
+      border-left: 4px solid #007acc;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: none;
+      background-color: #007acc;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Clean Code — Глава «Границы»</h1>
+
+  <div class="question">
+    <h3>1. Что подразумевается под «границами» в программных системах?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Границы — это места взаимодействия нашего кода с чужим кодом: сторонними библиотеками, фреймворками или
+      подсистемами других команд.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>2. В чём заключается напряжение между поставщиком интерфейса и его пользователем?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Поставщик стремится сделать интерфейс универсальным, а пользователь — узким и удобным для своих конкретных задач.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>3. Почему использование java.util.Map напрямую может быть опасным?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Map предоставляет больше возможностей, чем нужно, позволяя нарушать инварианты (например, clear() или добавление
+      объектов неправильного типа).
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>4. Почему даже Map с generics не решает проблему границ полностью?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Generics улучшают читаемость, но интерфейс Map всё равно остаётся слишком широким и может измениться в будущем.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>5. В чём преимущество инкапсуляции Map внутри собственного класса?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Это скрывает детали реализации, снижает связанность и позволяет контролировать правила использования данных.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>6. Что такое learning tests и зачем они нужны?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Learning tests — это тесты, которые исследуют поведение стороннего API и проверяют наше понимание его работы.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>7. Почему learning tests считаются «бесплатными»?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Потому что API всё равно нужно изучать, а тесты одновременно обучают и защищают от регрессий при обновлениях
+      библиотеки.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>8. Какую проблему решает написание интерфейса для ещё не существующего кода?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Это позволяет продолжать разработку, не блокируясь ожиданием чужого API, и сохранить чистоту клиентского кода.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>9. Какую роль играет паттерн Adapter на границе системы?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Adapter изолирует наш код от стороннего API и предоставляет единое место для изменений при его эволюции.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>10. Какой главный принцип чистых границ формулируется в заключении главы?</h3>
+    <button onclick="toggleAnswer(this)">Показать ответ</button>
+    <div class="answer">
+      Лучше зависеть от кода, который ты контролируешь, и минимизировать количество мест, где используется чужой код.
+    </div>
+  </div>
+
+  <script>
+    function toggleAnswer(button) {
+      const answer = button.nextElementSibling;
+      if (answer.style.display === "none" || answer.style.display === "") {
+        answer.style.display = "block";
+        button.textContent = "Скрыть ответ";
+      } else {
+        answer.style.display = "none";
+        button.textContent = "Показать ответ";
+      }
+    }
+  </script>
+
+</body>
+</html>

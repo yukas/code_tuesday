@@ -1,0 +1,23 @@
+example_id                        | status | run_time        |
+--------------------------------- | ------ | --------------- |
+./spec/statement_spec.rb[1:1:1]   | passed | 0.00047 seconds |
+./spec/statement_spec.rb[1:1:2]   | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:1:3]   | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:1:4]   | passed | 0.00084 seconds |
+./spec/statement_spec.rb[1:2:1:1] | passed | 0.00005 seconds |
+./spec/statement_spec.rb[1:2:1:2] | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:2:2:1] | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:2:2:2] | passed | 0.00006 seconds |
+./spec/statement_spec.rb[1:2:3:1] | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:2:3:2] | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:2:4:1] | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:2:5:1] | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:2:6]   | passed | 0.00006 seconds |
+./spec/statement_spec.rb[1:2:7]   | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:3:1]   | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:3:2:1] | passed | 0.00008 seconds |
+./spec/statement_spec.rb[1:3:2:2] | passed | 0.00103 seconds |
+./spec/statement_spec.rb[1:3:2:3] | passed | 0.00005 seconds |
+./spec/statement_spec.rb[1:3:2:4] | passed | 0.00004 seconds |
+./spec/statement_spec.rb[1:3:3]   | passed | 0.00003 seconds |
+./spec/statement_spec.rb[1:4:1]   | passed | 0.00028 seconds |

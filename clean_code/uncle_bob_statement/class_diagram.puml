@@ -1,0 +1,116 @@
+@startuml UncleBobStatementClassDiagram
+
+' Module
+package UbConferenceCenter {
+
+  ' Main class
+  class Statement {
+    - customer_name : String
+    - promotions : Array<Promotion>
+    - subtotal : Integer
+    - tax : Integer
+    - items : Array<RentalItem>
+    --
+    + initialize(customer_name, promotions)
+    + rent(item : CatalogItem, days : Integer)
+    + items() : Array<RentalItem>
+    + totals() : Totals
+  }
+
+  ' Catalog and items
+  class CatalogItem {
+    - type : Symbol
+    - price : Integer
+    - tax : Tax
+    - discount : Discount
+    --
+    + {static} create(type, price, tax_rate, discount_days, discount_rate) : CatalogItem
+    + initialize(type, price, tax, discount)
+    + calculate_rent_price(days : Integer) : Integer
+    + calculate_rent_tax(price : Integer) : Integer
+    + {static} small_room() : CatalogItem
+    + {static} large_room() : CatalogItem
+    + {static} projector() : CatalogItem
+    + {static} coffee() : CatalogItem
+    + {static} cookies() : CatalogItem
+  }
+
+  class Tax {
+    - rate : Float
+    --
+    + initialize(rate : Float)
+    + calculate(price : Integer) : Integer
+  }
+
+  class Discount {
+    - days : Integer
+    - rate : Float
+    --
+    + initialize(days, rate)
+    + eligable?(days : Integer) : Boolean
+  }
+
+  ' Rental items
+  class RentalItem <<Struct>> {
+    + type : Symbol
+    + days : Integer
+    + unit_price : Integer
+    + price : Integer
+    + tax : Integer
+  }
+
+  ' Promotions
+  class Promotion {
+    - required : Array
+    - free_type : Symbol
+    - free_days : Integer
+    --
+    + initialize(required, free_type, free_days)
+    + free_items(rented_items : Array) : Array<PromoItem>
+    + {static} free_cookies() : Promotion
+  }
+
+  class PromoItem <<Struct>> {
+    + type : Symbol
+    + free_days : Integer
+  }
+
+  ' Totals
+  class Totals <<Struct>> {
+    + subtotal : Integer
+    + tax : Integer
+  }
+
+  ' Relationships
+  Statement "1" *-- "0..*" RentalItem : contains
+  Statement "1" o-- "0..*" Promotion : uses
+  Statement ..> Totals : creates
+  Statement ..> CatalogItem : uses for rent
+
+  CatalogItem "1" *-- "1" Tax : has
+  CatalogItem "1" o-- "0..1" Discount : may have
+
+  Promotion ..> PromoItem : creates
+  Promotion ..> RentalItem : checks
+
+}
+
+note right of Statement
+  Main entry point for creating
+  rental statements. Tracks items,
+  applies promotions, and calculates totals.
+end note
+
+note right of CatalogItem
+  Factory methods provide
+  preconfigured catalog items
+  (rooms, equipment, refreshments).
+end note
+
+note right of Promotion
+  Applies promotional rules
+  (e.g., free cookies with
+  large room + coffee for 5 days).
+end note
+
+@enduml

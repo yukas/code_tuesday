@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Code – Systems (Quiz)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .question {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    .ru {
+      color: #555;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #007acc;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #eef6ff;
+      border-left: 4px solid #007acc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Clean Code – Systems (Quiz)</h1>
+
+  <div class="question">
+    <h3>1. Why does the author compare software systems to cities?</h3>
+    <div class="ru">
+      Почему автор сравнивает программные системы с городами?
+    </div>
+    <button onclick="toggleAnswer('a1')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a1">
+      <strong>Answer:</strong><br>
+      To show that complex systems work because of separation of concerns, abstraction, and distributed responsibility
+      rather than centralized control.<br><br>
+      <strong>Ответ (RU):</strong><br>
+      Чтобы показать, что сложные системы работают благодаря разделению ответственности, абстракциям и распределённому
+      управлению, а не централизованному контролю.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>2. What problem arises when object construction is mixed with runtime logic?</h3>
+    <div class="ru">
+      Какая проблема возникает, когда создание объектов смешано с логикой выполнения?
+    </div>
+    <button onclick="toggleAnswer('a2')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a2">
+      <strong>Answer:</strong><br>
+      It breaks the Single Responsibility Principle, increases coupling, complicates testing, and scatters dependency
+      management across the system.<br><br>
+      <strong>Ответ (RU):</strong><br>
+      Это нарушает принцип единственной ответственности, усиливает связанность, усложняет тестирование и рассеивает
+      управление зависимостями по всей системе.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>3. What is the main purpose of Dependency Injection?</h3>
+    <div class="ru">
+      Какова основная цель внедрения зависимостей (Dependency Injection)?
+    </div>
+    <button onclick="toggleAnswer('a3')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a3">
+      <strong>Answer:</strong><br>
+      To separate object construction from use by delegating dependency creation to an external mechanism, improving
+      modularity and testability.<br><br>
+      <strong>Ответ (RU):</strong><br>
+      Отделить создание объектов от их использования, передав создание зависимостей внешнему механизму, улучшая
+      модульность и тестируемость.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>4. Why did early EJB architectures hinder clean system design?</h3>
+    <div class="ru">
+      Почему ранние архитектуры EJB мешали чистому проектированию систем?
+    </div>
+    <button onclick="toggleAnswer('a4')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a4">
+      <strong>Answer:</strong><br>
+      They tightly coupled business logic to heavy containers, made testing difficult, reduced reuse, and violated
+      separation of concerns.<br><br>
+      <strong>Ответ (RU):</strong><br>
+      Они жёстко связывали бизнес-логику с тяжёлыми контейнерами, усложняли тестирование, снижали повторное
+      использование и нарушали разделение ответственности.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>5. What is the key benefit of using POJOs with aspect-like mechanisms?</h3>
+    <div class="ru">
+      В чём основное преимущество использования POJO с аспектно-подобными механизмами?
+    </div>
+    <button onclick="toggleAnswer('a5')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a5">
+      <strong>Answer:</strong><br>
+      They keep domain logic clean and testable while allowing cross-cutting concerns like persistence and security to
+      be added noninvasively.<br><br>
+      <strong>Ответ (RU):</strong><br>
+      Они сохраняют доменную логику чистой и тестируемой, позволяя добавлять сквозные аспекты, такие как сохранение
+      данных и безопасность, без вторжения в код.
+    </div>
+  </div>
+
+  <script>
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+</body>
+</html>

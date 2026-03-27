@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Code – Classes (Quiz)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .question {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    .ru {
+      color: #555;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #eef6ff;
+      border-left: 4px solid #4a90e2;
+    }
+
+    .answer strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Clean Code – Classes (Quiz)</h1>
+
+  <div class="question">
+    <h3>1. Why does Robert Martin argue that a class with only a few methods can still be too large?</h3>
+    <div class="ru">
+      1. Почему Роберт Мартин утверждает, что класс с небольшим количеством методов всё равно может быть слишком
+      большим?
+    </div>
+    <button onclick="toggleAnswer('a1')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a1">
+      <strong>Answer (EN):</strong>
+      Because class size is measured by responsibilities, not by the number of methods. Even a small class can have
+      multiple reasons to change, which violates the Single Responsibility Principle.
+      <br><br>
+      <strong>Ответ (RU):</strong>
+      Потому что размер класса определяется количеством обязанностей, а не числом методов. Даже небольшой класс может
+      иметь несколько причин для изменения, что нарушает принцип единственной ответственности.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>2. What is the Single Responsibility Principle (SRP), and how does it help define class size?</h3>
+    <div class="ru">
+      2. Что такое принцип единственной ответственности (SRP) и как он помогает определить размер класса?
+    </div>
+    <button onclick="toggleAnswer('a2')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a2">
+      <strong>Answer (EN):</strong>
+      SRP states that a class should have one, and only one, reason to change. This principle defines class size by
+      limiting each class to a single responsibility.
+      <br><br>
+      <strong>Ответ (RU):</strong>
+      SRP гласит, что класс должен иметь одну и только одну причину для изменения. Этот принцип определяет размер
+      класса, ограничивая его одной ответственностью.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>3. Why do class names like “Manager”, “Processor”, or “Super” often indicate poor design?</h3>
+    <div class="ru">
+      3. Почему имена классов вроде «Manager», «Processor» или «Super» часто указывают на плохой дизайн?
+    </div>
+    <button onclick="toggleAnswer('a3')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a3">
+      <strong>Answer (EN):</strong>
+      Such vague names often hide multiple responsibilities. If a class cannot be described concisely, it likely does
+      too many things.
+      <br><br>
+      <strong>Ответ (RU):</strong>
+      Такие расплывчатые имена часто скрывают множество обязанностей. Если класс нельзя кратко описать, скорее всего он
+      делает слишком много.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>4. How does high cohesion relate to small, well-designed classes?</h3>
+    <div class="ru">
+      4. Как высокая связность (cohesion) связана с маленькими, хорошо спроектированными классами?
+    </div>
+    <button onclick="toggleAnswer('a4')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a4">
+      <strong>Answer (EN):</strong>
+      High cohesion means that methods and variables of a class work closely together. Small classes with a single
+      responsibility tend to be more cohesive.
+      <br><br>
+      <strong>Ответ (RU):</strong>
+      Высокая связность означает, что методы и переменные класса тесно связаны между собой. Маленькие классы с одной
+      ответственностью обычно более связны.
+    </div>
+  </div>
+
+  <div class="question">
+    <h3>5. Why does breaking large classes into many small classes improve maintainability?</h3>
+    <div class="ru">
+      5. Почему разбиение больших классов на множество маленьких улучшает сопровождаемость?
+    </div>
+    <button onclick="toggleAnswer('a5')">Show / Hide Answer</button>
+    <div class="answer"
+         id="a5">
+      <strong>Answer (EN):</strong>
+      Smaller classes reduce complexity, isolate changes, lower the risk of breaking unrelated behavior, and make the
+      system easier to understand and test.
+      <br><br>
+      <strong>Ответ (RU):</strong>
+      Маленькие классы уменьшают сложность, изолируют изменения, снижают риск поломки несвязанного поведения и упрощают
+      понимание и тестирование системы.
+    </div>
+  </div>
+
+  <script>
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "none" || el.style.display === ""
+        ? "block"
+        : "none";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clean Code – Emergent Design Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .russian {
+            margin-top: 8px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #eef3ff;
+            border-left: 4px solid #4a6cf7;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: none;
+            background-color: #4a6cf7;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3b57d1;
+        }
+    </style>
+    <script>
+        function toggleAnswer(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "none") {
+                element.style.display = "block";
+            } else {
+                element.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Clean Code Quiz: Emergent Design</h1>
+
+    <div class="question">
+        <strong>1. What are Kent Beck’s four rules of Simple Design, and why are they ordered by importance?</strong>
+        <div class="russian">
+            Какие четыре правила простого дизайна по Кенту Беку и почему они расположены в порядке важности?
+        </div>
+        <button onclick="toggleAnswer('a1')">Show / Hide Answer</button>
+        <div class="answer"
+             id="a1">
+            Kent Beck’s four rules are:
+            1) Runs all the tests
+            2) Contains no duplication
+            3) Expresses the intent of the programmer
+            4) Minimizes the number of classes and methods
+
+            They are ordered by importance because correctness (running tests) is fundamental. Without working software,
+            design elegance is meaningless.
+            <div class="russian">
+                Четыре правила:
+                1) Проходит все тесты
+                2) Не содержит дублирования
+                3) Выражает намерение программиста
+                4) Минимизирует количество классов и методов
+
+                Они расположены по важности, потому что корректность (прохождение тестов) является основой. Без
+                работающей системы дизайн не имеет значения.
+            </div>
+        </div>
+    </div>
+
+    <div class="question">
+        <strong>2. Why does writing and running tests continuously improve design quality?</strong>
+        <div class="russian">
+            Почему постоянное написание и запуск тестов улучшает качество дизайна?
+        </div>
+        <button onclick="toggleAnswer('a2')">Show / Hide Answer</button>
+        <div class="answer"
+             id="a2">
+            Writing tests forces systems to be testable, which leads to small, single-purpose classes (SRP) and reduced
+            coupling (DIP). Tests give confidence to refactor safely, improving cohesion and lowering complexity.
+            <div class="russian">
+                Написание тестов делает систему тестируемой, что ведёт к небольшим классам с одной ответственностью
+                (SRP) и снижению связности (DIP). Тесты дают уверенность в безопасном рефакторинге, улучшая связность и
+                уменьшая сложность.
+            </div>
+        </div>
+    </div>
+
+    <div class="question">
+        <strong>3. Explain why duplication is considered the primary enemy of well-designed systems.</strong>
+        <div class="russian">
+            Объясните, почему дублирование считается главным врагом хорошо спроектированной системы.
+        </div>
+        <button onclick="toggleAnswer('a3')">Show / Hide Answer</button>
+        <div class="answer"
+             id="a3">
+            Duplication increases maintenance effort, risk of inconsistency, and unnecessary complexity. Changes must be
+            made in multiple places, increasing the chance of defects. Eliminating duplication simplifies and stabilizes
+            the system.
+            <div class="russian">
+                Дублирование увеличивает затраты на сопровождение, риск несоответствий и ненужную сложность. Изменения
+                приходится вносить в нескольких местах, что повышает вероятность ошибок. Устранение дублирования
+                упрощает и стабилизирует систему.
+            </div>
+        </div>
+    </div>
+
+    <div class="question">
+        <strong>4. How does the TEMPLATE METHOD pattern help eliminate higher-level duplication?</strong>
+        <div class="russian">
+            Как шаблон TEMPLATE METHOD помогает устранить дублирование на более высоком уровне?
+        </div>
+        <button onclick="toggleAnswer('a4')">Show / Hide Answer</button>
+        <div class="answer"
+             id="a4">
+            TEMPLATE METHOD defines the overall algorithm in a base class and allows subclasses to implement only the
+            varying parts. This removes duplicated algorithm structure while preserving flexibility.
+            <div class="russian">
+                TEMPLATE METHOD определяет общий алгоритм в базовом классе, позволяя подклассам реализовывать только
+                изменяющиеся части. Это устраняет дублирование структуры алгоритма, сохраняя гибкость.
+            </div>
+        </div>
+    </div>
+
+    <div class="question">
+        <strong>5. Why must the rule “Minimize the number of classes and methods” be applied pragmatically?</strong>
+        <div class="russian">
+            Почему правило «Минимизируйте количество классов и методов» должно применяться прагматично?
+        </div>
+        <button onclick="toggleAnswer('a5')">Show / Hide Answer</button>
+        <div class="answer"
+             id="a5">
+            Over-application can lead to excessive fragmentation and pointless abstractions. Dogmatic rules (like
+            creating an interface for every class) may increase complexity instead of reducing it. This rule has the
+            lowest priority and must not override correctness, duplication removal, or expressiveness.
+            <div class="russian">
+                Чрезмерное применение может привести к излишней фрагментации и бессмысленным абстракциям. Догматические
+                правила (например, создание интерфейса для каждого класса) могут увеличить сложность. Это правило имеет
+                наименьший приоритет и не должно быть важнее корректности, устранения дублирования и выразительности.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
